@@ -28,7 +28,16 @@ h1{font-size:min(19vw,118px);font-weight:600;letter-spacing:.05em;line-height:1.
 .slogan{margin-top:26px;font-size:min(6.6vw,30px);letter-spacing:.22em;color:var(--gold2)}
 .slogan small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.5em;margin-top:14px;text-indent:.5em}
 .hero-stems{margin-top:58px;color:#454d85;font-size:min(8vw,34px);line-height:1.5;letter-spacing:.18em;white-space:nowrap;will-change:translate}
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:11px;letter-spacing:.4em;text-indent:.4em;animation:bob 2.6s ease-in-out infinite}
+.navcue{position:absolute;z-index:5;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.navcue .chev{display:block;margin:0 auto}
+.navcue .cap{font-size:11px;letter-spacing:.3em;text-indent:.3em;text-align:center;color:var(--muted);margin-top:8px;white-space:nowrap}
+#cue{bottom:20px;left:50%;transform:translateX(-50%)}
+#cue .chev{animation:swipeDown 1.7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes swipeDown{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}55%{transform:translateY(12px);opacity:1}80%,100%{transform:translateY(16px);opacity:0}}
+#cueR{right:18px;top:50%;transform:translateY(-50%)}
+#cueR .chev{animation:swipeRight 1.7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes swipeRight{0%{transform:translateX(-3px);opacity:0}25%{opacity:1}55%{transform:translateX(7px);opacity:1}80%,100%{transform:translateX(10px);opacity:0}}
+#cueR .cap{writing-mode:vertical-rl;margin:10px auto 0}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 .block{padding:120px 20px;max-width:920px;margin:0 auto;text-align:center}
 .sec-title{color:var(--gold);letter-spacing:.5em;text-indent:.5em;font-size:13px;margin-bottom:48px;text-align:center}
@@ -157,7 +166,8 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
 <h1 data-anim="2">NougÆn</h1>
 <div class="slogan" data-anim="3">Simplified, Glorious, Logical<small>砮幻</small></div>
 <div class="hero-stems nu" id="heroStems" data-anim="4">          </div>
-<div class="scroll-cue" id="cue">SCROLL</div>
+<div class="navcue" id="cue" role="button" aria-label="Home Page"><svg class="chev" width="46" height="27" viewBox="0 0 46 27"><polyline points="4,4 23,23 42,4" fill="none" stroke="#f0cd8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cap">Home Page</div></div>
+<div class="navcue" id="cueR" role="button" aria-label="NougÆn Apps"><svg class="chev" width="27" height="46" viewBox="0 0 27 46"><polyline points="4,4 23,23 4,42" fill="none" stroke="#f0cd8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cap">NougÆn Apps</div></div>
 </header>
 
 <section class="block rv">
@@ -219,11 +229,8 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
 <a class="portal-btn" href="https://nougaen-study.vercel.app">学習</a>
 <a class="portal-btn" href="https://nougaen-translate.vercel.app">翻訳</a>
 <a class="portal-btn" href="https://nougaen-ai.vercel.app">AI</a>
-<a class="portal-btn" href="https://nougaen-keyboard-dhsg.vercel.app">キーボード</a>
 <a class="portal-btn" href="https://nougaen-browser.vercel.app">ブラウザ</a>
-<a class="portal-btn" href="https://nougaen-appmaker.vercel.app">アプリ生成</a>
 <a class="portal-btn" href="https://nougaen-calc12.vercel.app">12進数電卓</a>
-<a class="portal-btn" href="https://nougaen-blackjack.vercel.app">ブラックジャック</a>
 </div>
 </section>
 
@@ -290,6 +297,10 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
   addEventListener('touchmove',e=>{ e.preventDefault(); const y=e.touches[0].clientY; const d=lastY-y; lastY=y; vel=d; target=Math.max(0,Math.min(max,target+d)); },{passive:false});
   addEventListener('touchend',()=>{ touching=false; });
   addEventListener('keydown',e=>{ const step={ArrowDown:60,ArrowUp:-60,PageDown:innerHeight*.9,PageUp:-innerHeight*.9,Space:innerHeight*.9}[e.code]; if(step!==undefined){ e.preventDefault(); target=Math.max(0,Math.min(max,target+step)); } if(e.code==='End') target=max; if(e.code==='Home') target=0; });
+  const cueR=document.getElementById('cueR');
+  const goY=y=>{ target=Math.max(0,Math.min(max,y)); vel=0; };
+  cue.addEventListener('click',()=>goY(document.querySelector('header').getBoundingClientRect().height));
+  cueR.addEventListener('click',()=>goY(document.querySelector('.portal').getBoundingClientRect().top+current));
   function frame(now){
     const dt=Math.min(50,now-lastT); lastT=now; const fr=dt/16.7;
     if(!touching&&Math.abs(vel)>.15){ target=Math.max(0,Math.min(max,target+vel*fr)); vel*=Math.pow(.93,fr); }
@@ -306,6 +317,9 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
     if(!wildStarted&&wildPhrase.classList.contains('in')) startWild();
     focus.forEach(el=>{ const r=el.getBoundingClientRect(); const c=r.top+r.height/2; let p=Math.max(0,1-Math.abs(c-vh/2)/(vh*.72)); p=p*p*(3-2*p); el.style.transform='scale('+(.93+.07*p)+')'; el.style.opacity=(.3+.7*p).toFixed(3); const ga=Math.max(0,(p-.78)/.22)*.45; el.style.textShadow=ga>0?'0 0 34px rgba(217,164,65,'+ga.toFixed(3)+')':'none'; });
     cue.style.opacity=Math.max(0,1-current/260).toFixed(3);
+    cueR.style.opacity=cue.style.opacity;
+    cue.style.pointerEvents=current>40?'none':'auto';
+    cueR.style.pointerEvents=cue.style.pointerEvents;
     const prog=max>0?current/max:0;
     const stops=[[10,12,26],[6,10,36],[3,6,18],[1,2,10]];
     const seg=Math.min(2,Math.floor(prog*3)), ft=prog*3-seg;
