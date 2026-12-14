@@ -137,6 +137,8 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
 .portal-txt{color:var(--muted);letter-spacing:.22em;font-size:min(4.6vw,16px);margin-bottom:34px}
 .portal-btn{display:inline-block;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:14px 42px;text-decoration:none;letter-spacing:.3em;text-indent:.3em;font-size:15px;transition:background .4s,color .4s}
 .portal-btn:hover{background:var(--gold);color:#0a0c1a}
+.portal-apps{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:0 auto}
+.portal-apps .portal-btn{padding:11px 22px;font-size:13px;letter-spacing:.18em;text-indent:.18em}
 .flagimg{width:min(430px,78vw);height:auto;display:block;margin:8px auto 0;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .flagtxt{max-width:600px;margin:38px auto 0;text-align:left}
 .frow{margin-bottom:24px}
@@ -212,15 +214,24 @@ html.smooth-on header.in .eyebrow{letter-spacing:.62em}
 <div class="depthmark">-10,935 m</div>
 <div class="portal-rings" aria-hidden="true"><div class="pring a"></div><div class="pring b"></div><div class="pring c"></div><div class="pcore"></div></div>
 <div class="sec-title">雅海の奥</div>
-<p class="portal-txt" data-anim>雅海の底。その先は、NougÆnをUIに組み込んだシステム</p>
-<a class="portal-btn" data-anim="2" href="https://nougaen-is.vercel.app">NougÆn Interactive System</a>
+<p class="portal-txt" data-anim>雅海の底。その先は、砮幻の道具たち</p>
+<div class="portal-apps" data-anim="2">
+<a class="portal-btn" href="https://nougaen-study.vercel.app">学習</a>
+<a class="portal-btn" href="https://nougaen-translate.vercel.app">翻訳</a>
+<a class="portal-btn" href="https://nougaen-ai.vercel.app">AI</a>
+<a class="portal-btn" href="https://nougaen-keyboard-dhsg.vercel.app">キーボード</a>
+<a class="portal-btn" href="https://nougaen-browser.vercel.app">ブラウザ</a>
+<a class="portal-btn" href="https://nougaen-appmaker.vercel.app">アプリ生成</a>
+<a class="portal-btn" href="https://nougaen-calc12.vercel.app">12進数電卓</a>
+<a class="portal-btn" href="https://nougaen-blackjack.vercel.app">ブラックジャック</a>
+</div>
 </section>
 
 <footer class="rv">
 <nav data-anim>
 <a href="https://nougaen-notion.aokassy.workers.dev/dict">辞書</a>
 <a href="https://nougaen-notion.aokassy.workers.dev/">資料</a>
-<a href="https://nougaen-is.vercel.app">NougÆn IS</a>
+<a href="https://nougaen-study.vercel.app">学習</a>
 </nav>
 <div class="credit" data-anim="2">NougÆn by Kassy</div>
 </footer>
