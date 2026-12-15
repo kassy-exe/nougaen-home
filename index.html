@@ -32,10 +32,10 @@ h1{font-size:min(19vw,118px);font-weight:600;letter-spacing:.05em;line-height:1.
 .navcue .chev{display:block;margin:0 auto}
 .navcue .cap{font-size:11px;letter-spacing:.3em;text-indent:.3em;text-align:center;color:var(--muted);margin-top:8px;white-space:nowrap}
 #cue{bottom:20px;left:50%;transform:translateX(-50%)}
-#cue .chev{animation:swipeDown 1.7s ease-out infinite}
+#cue .chev{animation:swipeDown 1.7s ease-in infinite}
 @keyframes swipeDown{0%{transform:translateY(2px);opacity:0}25%{opacity:1}55%{transform:translateY(-7px);opacity:1}80%,100%{transform:translateY(-9px);opacity:0}}
 #cueR{right:18px;top:50%;transform:translateY(-50%)}
-#cueR .chev{animation:swipeRight 1.7s ease-out infinite}
+#cueR .chev{animation:swipeRight 1.7s ease-in infinite}
 @keyframes swipeRight{0%{transform:translateX(2px);opacity:0}25%{opacity:1}55%{transform:translateX(-5px);opacity:1}80%,100%{transform:translateX(-7px);opacity:0}}
 #cueR .cap{writing-mode:vertical-rl;margin:10px auto 0}
 #appsPanel{position:fixed;inset:0;z-index:30;background:linear-gradient(165deg,#10142e,#0a0c1a 62%);transform:translateX(102%);transition:transform .55s cubic-bezier(.32,.72,.24,1);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -51,7 +51,7 @@ h1{font-size:min(19vw,118px);font-weight:600;letter-spacing:.05em;line-height:1.
 .app-desc{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin-top:3px}
 .app-go{flex:0 0 auto;margin-left:auto}
 #appsBack{position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:2;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
-#appsBack .chev{display:block;margin:0 auto;animation:swipeLeft 1.7s ease-out infinite}
+#appsBack .chev{display:block;margin:0 auto;animation:swipeLeft 1.7s ease-in infinite}
 @keyframes swipeLeft{0%{transform:translateX(-2px);opacity:0}25%{opacity:1}55%{transform:translateX(5px);opacity:1}80%,100%{transform:translateX(7px);opacity:0}}
 #appsBack .cap{writing-mode:vertical-rl;margin:10px auto 0;font-size:11px;letter-spacing:.3em;color:var(--muted);white-space:nowrap}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
